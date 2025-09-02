@@ -1,0 +1,10 @@
+# Deny direct access to config and src from web (if hosted under web root)
+RedirectMatch 404 ^/(config|src|database)/
+
+# Basic security headers (adjust as needed)
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
